@@ -1,23 +1,21 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Data } from './types';
 
-const KEY = 'samaybook.v1';
+const KEY = 'samaybook.v2';
 
-export const defaultData: Data = {
-  services: [
-    { id: 's1', name: 'વાળ કાપવા', minutes: 30, price: 100 },
-    { id: 's2', name: 'દાઢી', minutes: 15, price: 50 },
-  ],
+export const emptyData: Data = {
+  onboarded: false,
+  services: [],
   bookings: [],
-  settings: { openMin: 9 * 60, closeMin: 20 * 60, shop: 'મારી દુકાન' },
+  settings: { shop: '', category: 'salon', openMin: 540, closeMin: 1080, workingDays: [true, true, true, true, true, true, true] },
 };
 
 export async function load(): Promise<Data> {
   try {
     const raw = await AsyncStorage.getItem(KEY);
-    return raw ? { ...defaultData, ...JSON.parse(raw) } : defaultData;
+    return raw ? { ...emptyData, ...JSON.parse(raw) } : emptyData;
   } catch {
-    return defaultData;
+    return emptyData;
   }
 }
 export async function save(d: Data) {

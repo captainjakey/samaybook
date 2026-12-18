@@ -1,18 +1,15 @@
 # SamayBook
 
-ગુજરાતી અપોઇન્ટમેન્ટ બુકિંગ એપ (Android, iOS, વેબ). Expo + React Native.
+Simple appointment booking app for small businesses (Android, iOS, web). Built with Expo + React Native.
 
-- સેવાઓ અને દુકાનનો સમય નક્કી કરો
-- ગ્રાહક માટે ખાલી સમય પસંદ કરી બુકિંગ (ડબલ બુકિંગ નહીં)
-- બુકિંગ યાદી, રદ, અને WhatsApp પર પાક્કું કરવાનો સંદેશ
-- ડેટા ફોનમાં જ સચવાય છે (હાલ કોઈ સર્વર કે ખર્ચ નથી)
+- 15 business types (salon, clinic, tutor, garage, gym, pet care and more) with ready-made services and hours
+- Set services, prices, working hours and working days
+- Free-slot booking with no double bookings
+- Today dashboard, call and WhatsApp confirmation, mark Completed or No-show
+- Data is stored on the phone (no server needed yet)
 
-## ચલાવવા
+## Run
 ```
 npm install
 npx expo start
 ```
-ફોનમાં Expo Go થી QR સ્કૅન કરો, અથવા `npx expo start --web`.
-
-## આગળ
-લૉગિન + ક્લાઉડ ડેટાબેઝ (Supabase), રિમાઇન્ડર, ઉધાર ખાતાવહી.

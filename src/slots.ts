@@ -5,7 +5,7 @@ export const fmtTime = (m: number) => {
   const h = Math.floor(m / 60);
   const mm = m % 60;
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}:${pad(mm)} ${h < 12 ? 'સવારે' : h < 16 ? 'બપોરે' : h < 19 ? 'સાંજે' : 'રાત્રે'}`;
+  return `${h12}:${pad(mm)} ${h < 12 ? 'AM' : 'PM'}`;
 };
 export const dateKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
@@ -18,9 +18,11 @@ export function freeSlots(
   settings: Settings,
   nowMin?: number, // pass for today so past slots are hidden
 ): number[] {
+  const day = new Date(date + 'T00:00:00').getDay();
+  if (settings.workingDays && settings.workingDays[day] === false) return [];
   const step = Math.max(15, Math.min(service.minutes, 60));
   const busy = bookings
-    .filter((b) => b.date === date)
+    .filter((b) => b.date === date && b.status !== 'noshow')
     .map((b) => {
       const s = services.find((x) => x.id === b.serviceId);
       return [b.start, b.start + (s ? s.minutes : 30)] as const;
